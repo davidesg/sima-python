@@ -204,6 +204,11 @@ inputs with their transfer links (`-xpre`/`-xlink`).
   forecast, and a caveat beside a long-run claim. A VEC is forecast by
   drvarma's forecaster, the VEC written in levels (`drvec.to_levels_varma`):
   one forecaster for every system.
+- **A VEC with an MA part (q > 0), on a drvec before BUG-68's fix**: its
+  errors were too small, because drvec's evaluation saw the data after each
+  origin and the univariates' did not (6 to 11 % at one step on the flour
+  prices). Run `evaluate` again with the fixed drvec before keeping a VEC
+  on that verdict. With q = 0 the numbers are the same.
 
 ### 2.9 The jobs
 

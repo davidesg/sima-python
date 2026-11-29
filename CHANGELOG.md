@@ -2,6 +2,19 @@
 
 ## 0.2.5 — unreleased
 
+**The yardstick of a VEC with an MA part was too kind (drvec BUG-68).** For a
+VEC, `evaluate` (C8) takes the out-of-sample errors from drvec and those of
+the univariate models from drvarma. drvec's rolling evaluation took its
+residuals from one pass over the whole sample, so each forecast had seen the
+data after its origin; drvarma's cuts the data at each origin. The VEC was
+being measured with an advantage. It only bites with q > 0: on the flour
+prices (r = 1, window 71) the one-step RMSE of the VEC with q = 1 was 12.00,
+11.38 and 9.28 and is 13.49, 12.39 and 9.86 with the fixed engine; with
+q = 0, sima's default, nothing moves. Fixed in drvec C (atsw-gui #233) and in
+its port (drvec-python #15); sima needs no change, but **a verdict "the VEC
+gains" reached with q > 0 on an earlier drvec has to be run again**. The
+requirement on drvec rises with its next release.
+
 **The iteration in one answer (package B).** `estimate` answers as art's
 iteration: the specification, the estimated model, the diagnosis and the
 reformulation, always stated (an intervention in art for a large residual, a
