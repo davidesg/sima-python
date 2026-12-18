@@ -2,6 +2,15 @@
 
 ## 0.2.5 — unreleased
 
+**The floors, and the examples' job caches, for the engines of atsw 2.2.0.**
+drvarma >= 0.4.0, drvec >= 0.1.3 and fue >= 0.1.23 (the reasons in
+`pyproject.toml`). The caches' key holds the versions of fue, drvarma and
+drvec, so they were rebuilt with `tools/build_example_caches.py` against those
+releases, from PyPI (`docs/PUBLISHING.md`, step 4): the seven `result.json`
+are the same bytes, and the engine's files differ only in their first line,
+the version of drvec that wrote them; the key changes. `docs/TOOLS.md`
+regenerated (`estimate`'s description had moved on).
+
 **The yardstick of a VEC with an MA part was too kind (drvec BUG-68).** For a
 VEC, `evaluate` (C8) takes the out-of-sample errors from drvec and those of
 the univariate models from drvarma. drvec's rolling evaluation took its

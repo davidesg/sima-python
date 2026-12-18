@@ -16,7 +16,7 @@
 | [`canonical_analysis`](#canonical-analysis) | N1b — Box and Tiao's (1977) canonical analysis of the transformed LEVELS |
 | [`characterize`](#characterize) | N0c — Each raw series' transformation, with art's engine and in art's |
 | [`check_residuals`](#check-residuals) | N4 — Check the last estimated model as Jenkins and Alavi (1981, §5.2) do, |
-| [`estimate`](#estimate) | N3/N4 — Estimate a candidate: cross orders p, q; full or diagonal covariance. |
+| [`estimate`](#estimate) | N3 + N4 — Estimate a candidate and diagnose it, in ONE answer: the |
 | [`estimate_vec`](#estimate-vec) | C2 — The adopted VEC at rank r (drvec.fit with -fdhess: the standard |
 | [`evaluate`](#evaluate) | N5 — The yardstick: does the candidate forecast better than the univariates? |
 | [`examples`](#examples) | The worked examples that come with sima, to see how it works in real |
@@ -306,7 +306,18 @@ N4 — Check the last estimated model as Jenkins and Alavi (1981, §5.2) do,
 | `zeros` | string | no | `` |
 | `indices` | string | no | `` |
 
-N3/N4 — Estimate a candidate: cross orders p, q; full or diagonal covariance.
+N3 + N4 — Estimate a candidate and diagnose it, in ONE answer: the
+    iteration, as art packs it (specification, estimated model, diagnosis,
+    reformulation). Cross orders p, q; full or diagonal covariance.
+
+    The answer: the specification (the call), the estimated model, the
+    diagnosis of check_residuals (Jenkins and Alavi, 1981, §5.2: the large
+    residuals, R_k(a), the portmanteau matrix; with its figures in the guided
+    lane, written to disk only in the autonomous one), and THE REFORMULATION,
+    always stated: what the evidence asks of this model (an intervention in
+    art, a model for the residuals, simplify, another start), or "none: to the
+    yardstick". A fit that is not an optimum (the MA wall, the fold) is not
+    diagnosed: study_estimation first.
 
     Each series keeps its univariate model on the diagonal (its ARMA factors are
     re-estimated jointly, its deterministic terms stay as in its file). Reports
@@ -480,6 +491,8 @@ The path of the analysis, node by node, with its evidence and decisions.
     art's style: the steps in a table, a section per node with the evidence,
     the decisions highlighted (who decided, what was set aside) and the
     figures drawn at each step (they are saved in the session folder's figs/).
+    The page opens with the hand-over package: the models, the yardstick,
+    what the model says, the decisions, the caveats.
 
 ---
 
@@ -802,6 +815,7 @@ N3 — THE ORDER OF THE VAR, by likelihood ratio: VAR(0) -> VAR(1) -> ...
 | `start` | string | no | `` |
 | `lane` | string | no | `` |
 | `purpose` | string | no | `` |
+| `checkpoint` | — | no | `None` |
 
 N0r — RAW DATA: an analyst with series and no univariate models
     (docs/STUDY-raw-entry.md). An Excel (.xlsx/.xls) or CSV table, one column
@@ -817,6 +831,8 @@ N0r — RAW DATA: an analyst with series and no univariate models
     `lane`: "guided" or "autonomous" -- who decides the nodes, set ONCE for the
     session (the first question). Undeclared, guided, and every decision says
     so; a later load of the same session keeps the lane it has.
+    `checkpoint`: the stop at the univariate base (run_gate), in both lanes; on
+    by default, False skips it in the autonomous lane (see load_pre).
     `purpose`: "forecast" or "long run" -- what the model is for, asked with
     the first question and recorded at N0. Optional here; N1c (prepare_vec)
     inherits it instead of asking again. It decides the role of the yardstick
@@ -835,6 +851,7 @@ N0r — RAW DATA: an analyst with series and no univariate models
 | `dest` | string | no | `` |
 | `lane` | string | no | `` |
 | `purpose` | string | no | `` |
+| `checkpoint` | — | no | `None` |
 
 N0 for a worked example: copy its files to a working folder (`dest`,
     default ~/sima-examples/<name>; files already there are kept) and load
@@ -852,6 +869,8 @@ N0 for a worked example: copy its files to a working folder (`dest`,
     `lane`: "guided" or "autonomous" -- who decides the nodes, set ONCE for the
     session (the first question). Undeclared, guided, and every decision says
     so; a later load of the same session keeps the lane it has.
+    `checkpoint`: the stop at the univariate base (run_gate), in both lanes; on
+    by default, False skips it in the autonomous lane (see load_pre).
     `purpose`: "forecast" or "long run" -- what the model is for, asked with
     the first question and recorded at N0. Optional here; N1c (prepare_vec)
     inherits it instead of asking again. It decides the role of the yardstick
@@ -870,6 +889,7 @@ N0 for a worked example: copy its files to a working folder (`dest`,
 | `lane` | string | no | `` |
 | `purpose` | string | no | `` |
 | `route` | string | no | `U` |
+| `checkpoint` | — | no | `None` |
 
 N0 — Start a session from the univariate models: one fue file per series.
 
@@ -889,6 +909,11 @@ N0 — Start a session from the univariate models: one fue file per series.
     the first question and recorded at N0. Optional here; N1c (prepare_vec)
     inherits it instead of asking again. It decides the role of the yardstick
     for a VEC (rule 9).
+    `checkpoint`: the stop at the univariate base (run_gate), in BOTH lanes:
+    the models, where they come from and the gate, before any system is
+    built. On by default; False skips it in the autonomous lane (an
+    unattended run), and the hand-over says nobody saw the base. None keeps
+    what the session has.
     `route`: "U" (default) -- each univariate model stays on the diagonal and
     estimate adds the cross terms (Jenkins and Alavi); or "V" -- the vector
     first (Tiao and Box) THROUGH THE SAME GATE: the univariate models are the
@@ -1282,6 +1307,8 @@ Convert a multivariate drvarma .inp (deprecated) into one fue .inp per series.
 |---|---|---|---|
 | `name` | string | yes | — |
 | `alpha` | number | no | `0.05` |
+| `max_seconds` | number | no | `600` |
+| `wait` | number | no | `20` |
 
 N4t — Is the system simultaneous? (Tiao and Box 1981, §3.1, §5.2.) On
     the current fit: for each ordered pair, the LR test that series j does not
@@ -1294,10 +1321,22 @@ N4t — Is the system simultaneous? (Tiao and Box 1981, §3.1, §5.2.) On
     Tiao and Box's gas furnace shows a spurious feedback at low order.
 
     COST: every test is a refit by exact ML — m(m-1) pairs and up to m!
-    orderings (fewer when they coincide; a pair already absent costs nothing).
-    With 4 series and a VAR(1) that was ~20 fits and ~12 minutes with the
-    compiled engine on one core (trial run, 25-nov-2026): say so before
-    calling it.
+    orderings (fewer when they coincide; a pair already absent costs nothing,
+    a fit already made is reused). The refits are independent and run in
+    parallel, one process each (sima.parallel; SIMA_WORKERS, default cores -
+    1): with 4 series and a VAR(1), ~20 fits that took ~12 minutes on one
+    core (trial run, 25-nov-2026) take about that divided by the workers.
+    `max_seconds` (default 600): structure first predicts its cost from the
+    time the current fit took, and beyond the budget it does not start: it
+    says the prediction and how to run it anyway (max_seconds=0, no limit).
+    An MCP client gives up after minutes, and the server goes on computing
+    (BUG-0021). Say the cost to the analyst before calling it.
+
+    The refits run as a JOB (job_status, job_cancel), detached: they survive
+    the client's timeout and the server. structure waits up to `wait`
+    seconds (about 20); if they are not done it returns the job id and its
+    progress, and the same call again -- or job_result -- gives the tests
+    once they are.
 
 ---
 
