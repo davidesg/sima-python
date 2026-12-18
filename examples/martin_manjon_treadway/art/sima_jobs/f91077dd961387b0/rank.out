@@ -1,40 +1,41 @@
-Program          : DRVEC 0.1.2 (python)
+Program          : DRVEC 0.1.3 (python)
 Input Data File  : the .pre files
 Output File      : rank.out
-Model            : VARMA-VECM(2,0), M = 2 series, cointegration rank r = 0..1 (sequential test)
+Model            : VARMA-VECM(4,0), M = 3 series, cointegration rank r = 0..2 (sequential test)
 Estimation       : Exact Unconditional Maximum Likelihood, Algorithm AS 311 (Mauricio 1997), xi sequence truncated at 1e-3
 Transformation   : VECM to stationary VARMA (Mauricio 2006)
-Deterministic    : case 2 -- E[nabla Y2] = 0, E[W] free
+Deterministic    : case 3 -- E[nabla Y2] free, E[W] free (drifts as in the .pre files)
 Structure        : F free, Theta absent (q = 0), Sigma free
-Series           : MUSKRAT MINK   (1 in the nabla Y2 block, 1 in Y1)
-Sample           : 61 observations from 1851, annual (raw 62)
+Series           : R0T R30 R3   (2 in the nabla Y2 block, 1 in Y1)
+Sample           : 284 observations from 1985/2, monthly (raw 285)
 
 === Sequential LR test for the cointegration rank ===
 
 === The ladder below the rank: r = 0, from the gate up ===
-  rung 0  (F diag, Theta diag, Sigma diag)   logL = -600.7683523463
+  rung 0  (F diag, Theta diag, Sigma diag)   logL = -3734.9134553767
 
 === Entry gate: the factorisation contract ===
 
 At r = 0 with diagonal Phi, Theta and Sigma the likelihood factorises,
 so the joint fit must equal the sum of the univariate fits exactly.
 
-  univariate 1 (p=2, q=0)   logL =    -305.0645753028
-  univariate 2 (p=2, q=0)   logL =    -295.7037770435
-                                 sum  =    -600.7683523463
-                                 joint=    -600.7683523463
-  (both sides untruncated; the fit's own logL, xi truncated at 1e-03, is -600.7683523463)
+  univariate 1 (p=4, q=0)   logL =   -1174.7313188809
+  univariate 2 (p=4, q=0)   logL =   -1242.5928684091
+  univariate 3 (p=4, q=0)   logL =   -1317.5892680863
+                                 sum  =   -3734.9134553764
+                                 joint=   -3734.9134553767
+  (both sides untruncated; the fit's own logL, xi truncated at 1e-03, is -3734.9134553767)
 
-  crossing identity (joint - sum) = -1.251e-12   (tolerance 1.0e-06)   VERIFIED
-  rung 1  (F diag, Theta diag, Sigma free)   logL = -594.0154436793
-  rung 2  (F free, Theta free, Sigma free)   logL = -574.7207881378
+  crossing identity (joint - sum) = -3.324e-10   (tolerance 1.0e-06)   VERIFIED
+  rung 1  (F diag, Theta diag, Sigma free)   logL = -3561.2955423656
+  rung 2  (F free, Theta free, Sigma free)   logL = -3508.0096084639
 
 --- rank r = 0 ---
 
-Search: 2 starting points, 2 converged; logL from -574.720788 to -574.720788.  The best is `seed'.
+Search: 2 starting points, 2 converged; logL from -3508.009609 to -3508.009608.  The best is `seed'.
   start        logL            stop  iters  admissible start
-  seed           -574.720788     grad      0  as given
-  cold           -574.720788     grad      8  as given
+  seed          -3508.009608     grad      0  as given
+  cold          -3508.009609     grad     31  as given
   The SPREAD is the diagnostic: on a well-behaved surface every start lands in the same place.
 
 =============================================================
@@ -45,17 +46,17 @@ Search: 2 starting points, 2 converged; logL from -574.720788 to -574.720788.  T
 
 
 =============================================================
-  OPTIMIZER CONVERGED after 30 iterations
-  Objective function = 0.985137395243
+  OPTIMIZER CONVERGED after 25 iterations
+  Objective function = 0.998520242015
   Convergence criterion: norm of scaled gradient <= gradtol
 =============================================================
 
 
 === -seedgate: the VEC block profiled on the rung below ===
 
-  r = 0 optimum (F, Theta, Sigma)        logL =    -574.7207881378
-  admissible entry, Lambda x 0.50          logL =    -572.8826754055
-  + Lambda and B2 profiled on it         logL =    -572.4259635261
+  r = 0 optimum (F, Theta, Sigma)        logL =   -3508.0096084639
+  admissible entry, Lambda x 0.50          logL =   -3503.6363815946
+  + Lambda and B2 profiled on it         logL =   -3503.4261003396
 
   The starting point for the free fit below is that second value, not
   a conditional regression.  Holding the rung below and estimating only
@@ -65,40 +66,89 @@ Search: 2 starting points, 2 converged; logL from -574.720788 to -574.720788.  T
   is chosen here by the likelihood rather than by a constant.
 
   the pre-estimates the conditional step produced
-    Lambda (2 x 1):
-          0.183228
-          0.011518
-    B2 (1 x 1):
-         -0.700643
-    mean block (1):     156.779308
+    Lambda (3 x 1):
+          0.010996
+         -0.057422
+         -0.010200
+    B2 (2 x 1):
+         -0.585001
+         -0.571144
+    mean block (1):    -101.563380
 
 --- rank r = 1 ---
 
-Search: 3 starting points, 3 converged; logL from -570.512221 to -570.512221.  The best is `johansen'.
+Search: 3 starting points, 3 converged; logL from -3496.135055 to -3496.135055.  The best is `johansen'.
   start        logL            stop  iters  admissible start
-  seed           -570.512221     grad     41  as given
-  cold           -570.512221     grad     34  as given
-  johansen       -570.512221     grad     45  as given
+  seed          -3496.135055     grad     51  as given
+  cold          -3496.135055     grad     50  as given
+  johansen      -3496.135055     grad     50  as given
   The SPREAD is the diagnostic: on a well-behaved surface every start lands in the same place.
 
 =============================================================
-  OPTIMIZER CONVERGED after 45 iterations
-  Objective function = 0.962770860937
+  OPTIMIZER CONVERGED after 50 iterations
+  Objective function = 0.992830077738
+  Convergence criterion: norm of scaled gradient <= gradtol
+=============================================================
+
+
+=============================================================
+  OPTIMIZER CONVERGED after 49 iterations
+  Objective function = 0.984135678905
+  Convergence criterion: norm of scaled gradient <= gradtol
+=============================================================
+
+
+=== -seedgate: the VEC block profiled on the rung below ===
+
+  r = 0 optimum (F, Theta, Sigma)        logL =   -3508.0096084639
+  admissible entry, Lambda x 0.50          logL =   -3503.5646053122
+  + Lambda and B2 profiled on it         logL =   -3501.2938114078
+
+  The starting point for the free fit below is that second value, not
+  a conditional regression.  Holding the rung below and estimating only
+  Lambda and B2 lands in the INTERIOR by construction: at Lambda = 0 the
+  transformed system has an AR root of modulus exactly one, so the rung
+  below cannot be carried up unchanged, and the step off that boundary
+  is chosen here by the likelihood rather than by a constant.
+
+  the pre-estimates the conditional step produced
+    Lambda (3 x 2):
+          0.017670    -0.013072
+         -0.016102     0.019790
+          0.021247    -0.052017
+    B2 (1 x 2):
+         -0.891406    -1.081410
+    mean block (2):     201.464583    19.020982
+
+--- rank r = 2 ---
+
+Search: 3 starting points, 3 converged; logL from -3493.663117 to -3493.663117.  The best is `johansen'.
+  start        logL            stop  iters  admissible start
+  seed          -3493.663117     grad     74  as given
+  cold          -3493.663117     grad     77  as given
+  johansen      -3493.663117     grad     77  as given
+  The SPREAD is the diagnostic: on a well-behaved surface every start lands in the same place.
+
+=============================================================
+  OPTIMIZER CONVERGED after 77 iterations
+  Objective function = 0.982916936421
   Convergence criterion: norm of scaled gradient <= gradtol
 =============================================================
 
 
   r    npar        logL         AIC         BIC
   ---------------------------------------------------
-  0       6    -574.7208     19.0400     19.2477
-  1      10    -570.5122     19.0332     19.3792
+  0      32   -3508.0096     24.9296     25.3408
+  1      38   -3496.1351     24.8883     25.3765
+  2      42   -3493.6631     24.8990     25.4387
 
   H0: P = r   vs   H1: P = r+1        LR = 2*[L(r+1) - L(r)]
-  (asymptotic critical values: case 2, restricted constant)
+  (asymptotic critical values: case 3 — NOT TABULATED HERE)
 
   r    M-r        LR      10%      5%      1%
   ---------------------------------------------------
-  0       2     8.4171    13.75    15.67    20.20   H0 not rejected
+  0       3    23.7491        -        -        -   (no values)
+  1       2     4.9439        -        -        -   (no values)
 
   Distribution is the non-standard Johansen one.  That MA terms do
   not affect it (Yap and Reinsel 1995, Thm. 3; Mauricio 2006, Remark 5)
@@ -131,7 +181,8 @@ Search: 3 starting points, 3 converged; logL from -570.512221 to -570.512221.  T
 
   r    M-r        LR      10%      5%      1%   p-value  reps
   -----------------------------------------------------------------
-  0       2     8.4171    11.16    14.04    18.94   0.2260   499   H0 not rejected
+  0       3    23.7491    16.47    20.15    25.38   0.0220   499   reject H0 at 5%
+  1       2     4.9439     9.59    11.25    14.82   0.3500   499   H0 not rejected
 
   Every replication, with its LR*, is in rank.boot.
 
