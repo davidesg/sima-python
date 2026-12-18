@@ -1,6 +1,6 @@
 # Changelog — sima-tseries
 
-## 0.2.5 — unreleased
+## 0.2.5 — 2026-12-18
 
 **The floors, and the examples' job caches, for the engines of atsw 2.2.0.**
 drvarma >= 0.4.0, drvec >= 0.1.3 and fue >= 0.1.23 (the reasons in
