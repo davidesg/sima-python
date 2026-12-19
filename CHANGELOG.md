@@ -1,6 +1,6 @@
 # Changelog — sima-tseries
 
-## Unreleased
+## 0.2.6 — 2026-12-19
 
 **sima works on Windows (BUG-0022).** The tools imported drvarma, scipy and
 the rest when they were called, and on Windows a DLL loaded while the server
