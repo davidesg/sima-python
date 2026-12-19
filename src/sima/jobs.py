@@ -228,7 +228,7 @@ def _kill_tree(pid):
     if not pid:
         return
     if sys.platform == "win32":                                # pragma: no cover
-        subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"],
+        subprocess.run(["taskkill", "/PID", str(pid), "/T", "/F"], stdin=subprocess.DEVNULL,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return
     import signal

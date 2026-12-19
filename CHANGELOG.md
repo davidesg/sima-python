@@ -1,5 +1,14 @@
 # Changelog — sima-tseries
 
+## Unreleased
+
+**sima works on Windows (BUG-0022).** The tools imported drvarma, scipy and
+the rest when they were called, and on Windows a DLL loaded while the server
+reads stdin from the client's pipe waits forever: `load_pre` and
+`load_example` never returned. The server now loads them when it starts,
+before it reads stdin (1.8 s), and the child processes it starts get no stdin.
+No number changes.
+
 ## 0.2.5 — 2026-12-18
 
 **The floors, and the examples' job caches, for the engines of atsw 2.2.0.**

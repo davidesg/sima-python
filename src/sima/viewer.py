@@ -49,7 +49,8 @@ def launch(path: str) -> str:
             return f"{type(e).__name__}: {e}"
     opener = "open" if sys.platform == "darwin" else "xdg-open"
     try:
-        pr = subprocess.run([opener, path], capture_output=True, text=True, timeout=5)
+        pr = subprocess.run([opener, path], capture_output=True, text=True, timeout=5,
+                            stdin=subprocess.DEVNULL)
         if pr.returncode != 0:
             return (pr.stderr or pr.stdout or
                     f"{opener} exited with code {pr.returncode}").strip()
