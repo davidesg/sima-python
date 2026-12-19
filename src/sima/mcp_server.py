@@ -3624,9 +3624,46 @@ def _cli_flags():
         sys.exit(0)
 
 
+# What the tools import when they are called and that loads a DLL: scipy
+# (its BLAS and LAPACK), the compiled engines of fue, drvarma and drvec,
+# pandas and matplotlib.
+PRELOAD = ("scipy.linalg", "scipy.optimize", "scipy.stats", "pandas",
+           "fue", "fue.cast_us", "fue.forecast", "fue.diagnostics",
+           "drvarma", "drvarma.ladder", "drvarma.irf", "drvarma.identification_mv",
+           "drvarma.diagnostics", "drvarma.echelon",
+           "drvec", "drvec.api", "drvec._gsl",
+           "matplotlib.pyplot", "pyfug.core", "pyfug.graphics", "pyfug.graphics.ccf",
+           "art")
+
+
+def _preload():
+    """Load BEFORE reading stdin what the tools load when they are called
+    (BUG-0022). On Windows a DLL loaded while the server reads stdin from the
+    client's pipe waits forever: load_pre and load_example never returned.
+    At the start it costs a few seconds, and nothing afterwards."""
+    import importlib
+    import sys
+    try:
+        import matplotlib
+        matplotlib.use("Agg")              # as sima.figures: no windows
+    except ImportError:
+        pass
+    for m in PRELOAD:
+        try:
+            importlib.import_module(m)
+        except ImportError:                # the optional ones that are missing
+            pass
+    for m in ("fue", "drvarma"):           # the C engine loads when first used
+        try:
+            sys.modules[m].engine_backend()
+        except Exception:                  # noqa: BLE001 -- no engine: Python
+            pass
+
+
 def main():
     _cli_flags()
     _viewer.UNDER_SERVER = True
+    _preload()
     mcp.run()
 
 
