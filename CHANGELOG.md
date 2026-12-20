@@ -1,5 +1,11 @@
 # Changelog — sima-tseries
 
+## Unreleased
+
+**The server announces sima's version (BUG-0023).** `serverInfo.version` in
+the `initialize` was the version of the `mcp` library (1.30.0). Found by the
+use test of atsw (art-python docs/ESTUDIO-prueba-de-uso.md, finding 1).
+
 ## 0.2.6 — 2026-12-19
 
 **sima works on Windows (BUG-0022).** The tools imported drvarma, scipy and
