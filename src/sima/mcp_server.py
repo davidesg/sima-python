@@ -439,6 +439,10 @@ RULES THAT ARE NOT NEGOTIATED
 
 mcp = FastMCP("sima — simultaneous VARMA and VEC on the ATSW ladder (drvarma, drvec)",
               instructions=_INSTRUCTIONS)
+# BUG-0023: FastMCP takes no server version, and without one the
+# `initialize` announces the mcp library's ("sima 1.30.0").
+from sima import __version__ as _sima_version   # noqa: E402
+mcp._mcp_server.version = _sima_version
 
 # Every tool's answer goes through the lane of its session (sima.lane): the
 # guided pause, or in the autonomous lane the record_decision call in its
