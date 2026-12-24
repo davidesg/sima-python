@@ -98,8 +98,9 @@ a caveat; here it also speaks for the VEC.
     estimate_vec("lutkepohl_e1", r=1, theory="r = 1 from the q = 0 bootstrap")
 
 With an MA term every start of drvec's search stops on criterion 3 (the line
-search finds no lower point), between logL 760.5 and 773.1: a flat ridge, not
-a maximum. estimate_vec DECLARES it: "not a demonstrated maximum". The menu:
+search finds no lower point), between logL 757.8 and 773.6: a flat ridge, not
+a maximum (on Linux x86-64; with the approximate likelihood, the default until
+sima 0.2.6, it was 760.5 to 773.1). estimate_vec DECLARES it: "not a demonstrated maximum". The menu:
 more starts (multistart), a lower q (step 5's model), or the declaration in
 the guion. The point is never presented as an optimum.
 

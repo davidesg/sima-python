@@ -93,13 +93,20 @@ logL: the next fits are tested against it.
     estimate("lutkepohl_poskitt", indices="1, 1, 1")
 
 With equal indices the echelon form is the full VARMA(1, 1): 18 coefficients,
-logL −660.00, log|Σ̃| 4.760. sima runs two starts: from zero the search stops
-on the MA invertibility wall after 206 iterations (two of the MA matrix's
+logL −658.93, log|Σ̃| 4.736. sima runs two starts: from zero the search stops
+on the MA invertibility wall after 231 iterations (two of the MA matrix's
 three roots on the unit circle); from the stage-II least squares it ends at
 −665.06; it keeps the higher, and says so. Most coefficients are small
-against their s.e., and two own MA coefficients end outside the unit circle
-read alone (Buffalo 1.12, Minneapolis −1.77): the report says it, and it is
-not a model to read. This is the overfitting they warned of.
+against their s.e., and the three own MA coefficients end outside the unit
+circle read alone (Buffalo 1.03, Minneapolis −1.24, Kansas City −1.27): the
+report says it, and it is not a model to read. This is the overfitting they
+warned of. On the wall the point reached is the optimizer's path, and that
+path is the platform's: these are the numbers on Linux x86-64.
+
+Until sima 0.2.6 this fit gave −660.00 and 4.760, in 206 iterations: the
+engines' default was then the approximate likelihood, the ξ sequence of
+AS 311 truncated at 1e-3 (drvarma 0.5.0 makes the exact one the default
+again).
 
 Until sima 0.2.4 this fit gave −659.17 and 4.744: route V then estimated on
 specifications with no univariate model, and the engine took the invertible
@@ -107,7 +114,7 @@ form of an own MA(1) in its cast, which the C engine never did (drvarma
 BUG-0030).
 
 **In the paper (Table 2):** det Σ̃ = 1.127 × 10⁻¹⁰, which is 4.725 on sima's
-scale (sima 4.760). "Clearly the unrestricted VARMA(1, 1) model contains a
+scale (sima 4.736). "Clearly the unrestricted VARMA(1, 1) model contains a
 substantial number of insignificant coefficients."
 
 ## Step 6 · N3 — the VAR(1), and its simplification

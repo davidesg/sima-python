@@ -226,7 +226,10 @@ def test_structure_finds_the_transfer_function(gas_v):
     """VAR(6): CO2 does not enter the gas equation (Tiao and Box: 'phi_12 small
     ... over all lags'), the ordering gas -> CO2 stands, mtram is OFFERED."""
     _fn(M.estimate)("v_gf", 6, 0)
-    t = _fn(M.structure)("v_gf")
+    # wait for the job: under the exact likelihood (drvarma 0.5.0) the two
+    # refits take ~28 s here, past structure's default wait of 20 s; the
+    # numbers are the truncated ones' to the digit
+    t = _fn(M.structure)("v_gf", wait=300)
     assert "CO2 -> InputGasRate                LR = 6.01, df 6, p 0.4223" in t
     assert "InputGasRate -> CO2                LR = 205.13" in t
     assert "A triangular ordering stands: InputGasRate -> CO2" in t
@@ -237,7 +240,7 @@ def test_structure_finds_the_transfer_function(gas_v):
 def test_structure_shows_the_spurious_feedback_at_low_order(gas_v):
     """Their Table 14: at AR(2) a feedback appears that is not there."""
     _fn(M.estimate)("v_gf", 2, 0)
-    t = _fn(M.structure)("v_gf")
+    t = _fn(M.structure)("v_gf", wait=300)
     assert "CO2 -> InputGasRate                LR = 32.24, df 2" in t
     assert "No triangular ordering stands" in t and "SPURIOUS feedback" in t
 

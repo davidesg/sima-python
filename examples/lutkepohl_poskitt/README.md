@@ -21,7 +21,7 @@ and the yardstick.
 **What it reproduces** (their Tables 1 and 2):
 - the index search: SC and HQ choose (0, 0, 0), with (1, 1, 1) second; AIC
   chooses (1, 1, 1);
-- the unrestricted (1, 1, 1): log|Σ̃| 4.760 against their 4.725, on the MA
+- the unrestricted (1, 1, 1): log|Σ̃| 4.736 against their 4.725, on the MA
   invertibility wall;
 - the restricted VAR(1) and MA(1) with five coefficients: the same estimates
   and standard errors to the second decimal, log|Σ̃| 5.000 and 5.027 against

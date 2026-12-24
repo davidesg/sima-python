@@ -83,7 +83,7 @@ def test_estimate_does_not_call_the_wall_a_convergence(tmp_path):
         folded = [n for n, _ in evidence.folded_own_ma(s.fits[s.current].series, r)]
         assert folded or r.ma_boundary > 0
         return
-    # drvarma 0.4.0: no fold on any platform, and the fit is on the joint MA's
+    # since drvarma 0.4.0: no fold on any platform, and the fit is on the joint MA's
     # invertibility wall, said as such
     assert r.ma_boundary > 0 and "STOPPED AT THE MA INVERTIBILITY BOUNDARY" in t
     assert "STOPPED AT THE FOLD" not in t and "<- fold" not in t
@@ -96,16 +96,18 @@ def test_estimate_does_not_call_the_wall_a_convergence(tmp_path):
     # was built and run on Linux x86-64, and there the port gives its number,
     # digit for digit. Since sima 0.2.5 route V goes through the gate, on the
     # univariate models sima's builder writes (with their means): drvarma
-    # -route v -echelon 1,1,1 on those files gives -660.000819 after 206
-    # iterations from zero, -665.062491 after 85 from the stage-II start.
+    # -route v -echelon 1,1,1 on those files gave -660.000819 after 206
+    # iterations from zero with the truncated likelihood; with the exact one
+    # (drvarma C 5.0, atsw-gui 6351982; drvarma 0.5.0) it gives -658.932184
+    # after 231, on the wall with 2 of the 3 MA inverse roots.
     if not (sys.platform.startswith("linux") and platform.machine() in ("x86_64", "AMD64")):
         assert -662.0 < r.logL < -657.0
         return
-    assert r.logL == pytest.approx(-660.000819, abs=1e-4) and r.nit == 206
+    assert r.logL == pytest.approx(-658.932184, abs=1e-6) and r.nit == 231
     assert "TWO STARTS, TWO END POINTS" in t and "-665.06" in t
     # own MA coefficients beyond the unit circle are ordinary coordinates
     # here: what is judged is the system's MA operator, whole
     # (and drvarma >= 0.4.0 says so: own_ma_outside)
     at = dict(zip(r.names, r.x))
-    assert at["theta_Buffalo[B^1]"] == pytest.approx(1.121785, abs=1e-4)
-    assert at["theta_Minneapolis[B^1]"] == pytest.approx(-1.766582, abs=1e-4)
+    assert at["theta_Buffalo[B^1]"] == pytest.approx(1.029900, abs=1e-4)   # as drvarma C 5.0
+    assert at["theta_Minneapolis[B^1]"] == pytest.approx(-1.236523, abs=1e-4)

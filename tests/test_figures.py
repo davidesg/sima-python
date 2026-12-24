@@ -50,10 +50,18 @@ def test_no_model_no_figure():
 
 
 def test_fevd_bands_at_every_horizon():
-    """The engine's per-horizon FEVD band (fevd_lo_h/hi_h) holds the point."""
+    """The engine's per-horizon FEVD band (fevd_lo_h/hi_h) holds the point.
+
+    On a fit inside the region: Buffalo and Kansas City, pure AR. The M6 pair
+    it used, with their own MA factors, goes to the joint MA's invertibility
+    wall under the exact likelihood (drvarma 0.5.0: modulus 1.00005, logL
+    -624.721; the truncated one stopped inside, at 0.873), and there the
+    engine rightly refuses a band: no draw is admissible."""
     from drvarma.irf import fevd
     from drvarma.ladder import Ladder
-    L = Ladder(PAIR, 1, 0)
+    flour = os.path.join(os.path.dirname(__file__), "data", "flour_art")
+    L = Ladder([os.path.join(flour, "Buffalo_rw.pre"),
+                os.path.join(flour, "KansasCity_ar1.pre")], 1, 0)
     r = L.fit()
     b = L.irf_fevd_bands(8, ndraws=200)
     F = fevd(r.phi, r.theta, r.sigma, 8)

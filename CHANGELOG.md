@@ -1,6 +1,29 @@
 # Changelog — sima-tseries
 
-## Unreleased
+## 0.2.7 — 2026-12-24
+
+**The engines of the exact likelihood: drvarma >= 0.5.0 and drvec >= 0.2.0.**
+In drvarma and drvec, C and port, the default method was the APPROXIMATE
+likelihood: the line that turns the method into AS 311's tolerance was
+inverted, so `-m 1` truncated the ξ sequence at 1e-3 (drvarma
+docs/ESTUDIO-xitol.md in atsw-gui). drvarma 0.5.0 and drvec 0.2.0 (drvec C
+0.14) make the exact likelihood the default again, as designed; a model with
+an MA part may move, a pure VAR or VEC does not. The examples' job caches are
+keyed on the engines' versions, so they were rebuilt with
+`tools/build_example_caches.py` (`docs/PUBLISHING.md`, step 4): in the seven
+jobs no number moves (the rank tests' LR already took both sides
+untruncated); the engine's files change in their version line and in the
+`Estimation` line, which no longer reads "xi sequence truncated at 1e-3".
+What moves is on the MA invertibility wall, where the point reached is the
+optimizer's path: Lutkepohl and Poskitt's unrestricted (1, 1, 1) gives logL
+-658.93 and log|Σ̃| 4.736 after 231 iterations (it was -660.00, 4.760 and
+206), the same digits as drvarma C 5.0 on the same files; the ridge of E1's
+VEC with q = 1 spans 757.8 to 773.6 (760.5 to 773.1). The tutorials say so;
+every other number they quote is unchanged. In the battery, the FEVD band
+test leaves the M6 pair, whose VAR(1) now goes to the MA wall (where the
+engine rightly refuses a band), for a pure AR pair; and the gas furnace's
+`structure` waits for its job, whose two refits take ~28 s (the numbers are
+the same to the digit).
 
 **The server announces sima's version (BUG-0023).** `serverInfo.version` in
 the `initialize` was the version of the `mcp` library (1.30.0). Found by the

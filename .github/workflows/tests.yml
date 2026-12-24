@@ -6,7 +6,7 @@ name: Tests
 # drvarma 0.3.0 -> drvec 0.1.0 -> sima 0.2.0), they are built from their
 # repositories at the refs below, as drvec-python's own CI builds them:
 # drvarma with GSL from each platform's package manager (apt, Homebrew,
-# vcpkg) and its compiled engine REQUIRED; drvec with drvec C 0.13 built into
+# vcpkg) and its compiled engine REQUIRED; drvec with drvec C 0.14 built into
 # the package (DRVEC_REQUIRE_C; on Windows with MinGW-w64 gcc and MSYS2's
 # GSL), so the bootstraps run on the C, as the wheels will carry it.
 # art (the raw entry's engine) and pyfug (the figures) come from their code,
