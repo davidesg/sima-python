@@ -1,7 +1,7 @@
 """Cointegrated systems: sima's side of drvec (docs/STUDY-vec.md, docs/PLAN-vec.md).
 
 The engine is drvec (Mauricio's VARMA-VEC by exact maximum likelihood, the
-Python port of drvec C 0.13); it ships numbers and never argues. This module is
+Python port of drvec C 0.14); it ships numbers and never argues. This module is
 the assistant's: the checks before the rank (C0), the jobs that run the
 bootstraps (C1, C6, C7), the reports around drvec's results, and the readings
 sima computes itself (the half-lives and Gonzalo and Ng's decomposition, C5).

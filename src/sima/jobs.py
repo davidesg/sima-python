@@ -149,7 +149,7 @@ def canonical(obj):
 def resolve_engine(seed=None, bootstrap=True):
     """The bootstrap engine drvec's engine="auto" picks: drvec C when a
     matching binary is found and the seed is the C's, else the Python port.
-    -> ("c", "0.13", source) or ("python", drvec's version, "")."""
+    -> ("c", "0.14", source) or ("python", drvec's version, "")."""
     from .provenance import _version
     if not bootstrap:
         return ("python", _version("drvec"), "")

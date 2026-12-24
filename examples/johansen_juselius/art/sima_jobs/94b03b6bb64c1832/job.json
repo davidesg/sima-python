@@ -1,0 +1,70 @@
+{
+ "args": {
+  "B": 499,
+  "case": "2",
+  "multistart": 0,
+  "names": [
+   "LRM",
+   "LRY",
+   "IBO",
+   "IDE"
+  ],
+  "nodrift": [],
+  "p": 2,
+  "q": 0
+ },
+ "engine": [
+  "c",
+  "0.14",
+  "bundled"
+ ],
+ "extra_files": [],
+ "files": [
+  "LRM_u.pre",
+  "LRY_u.pre",
+  "IBO_u.pre",
+  "IDE_u.pre"
+ ],
+ "id": "94b03b6bb64c1832",
+ "key": "94b03b6bb64c183265eca9d12fdd06040837d6b1d7199079d6ce7493d10ff388",
+ "label": "rank test B=499 p=2 case 2",
+ "payload": {
+  "args": {
+   "B": 499,
+   "case": "2",
+   "multistart": 0,
+   "names": [
+    "LRM",
+    "LRY",
+    "IBO",
+    "IDE"
+   ],
+   "nodrift": [],
+   "p": 2,
+   "q": 0
+  },
+  "backend": "c",
+  "engine": "c 0.14",
+  "extra_files": [],
+  "files": [
+   "50dea821486801c0224b1d146b9e84be9b538a0e257634acb51556d51f855276",
+   "9b3b616032fba8234577ebd1df0dc1b39cc35fe319c4b13276f7a373fd85bb6d",
+   "4f7684050934df49480b0776a3ee4bbf2aef8d75bbd21572fa0cbbc7359aa59a",
+   "f990dddaffe1d87c425c5fc80ef1b3c0b7faefa173c13e30a97fa6143c4787f0"
+  ],
+  "seed": null,
+  "tier": "exact",
+  "tool": "rank_test",
+  "versions": {
+   "drvarma": "0.5.0",
+   "drvec": "0.2.0",
+   "fue": "0.1.23"
+  }
+ },
+ "seed": null,
+ "shipped": "a worked example's cache (tools/build_example_caches.py)",
+ "slots": 1,
+ "status": "done",
+ "tool": "rank_test",
+ "workers": 1
+}

@@ -1,0 +1,66 @@
+{
+ "args": {
+  "B": 499,
+  "case": "pre",
+  "multistart": 0,
+  "names": [
+   "BUFFALO",
+   "MINNEAPOLIS",
+   "KANSASCITY"
+  ],
+  "nodrift": [],
+  "p": 2,
+  "q": 0
+ },
+ "engine": [
+  "c",
+  "0.14",
+  "bundled"
+ ],
+ "extra_files": [],
+ "files": [
+  "BUFFALO_m01.pre",
+  "MINNEAPOLIS_m01.pre",
+  "KANSASCITY_m01.pre"
+ ],
+ "id": "28eaebad0e89c3ff",
+ "key": "28eaebad0e89c3ffcb478b4b149ab6a877bdee47c07300dd13571b6246717d73",
+ "label": "rank test B=499 p=2 case pre",
+ "payload": {
+  "args": {
+   "B": 499,
+   "case": "pre",
+   "multistart": 0,
+   "names": [
+    "BUFFALO",
+    "MINNEAPOLIS",
+    "KANSASCITY"
+   ],
+   "nodrift": [],
+   "p": 2,
+   "q": 0
+  },
+  "backend": "c",
+  "engine": "c 0.14",
+  "extra_files": [],
+  "files": [
+   "075adbe949f3f7756f5a1d8df304b3923ffcd20441f8f8bf3a0e4609de668190",
+   "2775ad18cca32a6a1617e6b789d964d662f3762969dd1fe6a7407f17072ae7d5",
+   "03c38f15a84587d8057f2f67090fba6cdc1ff129768f749781f7b81e86b68b77"
+  ],
+  "seed": null,
+  "tier": "exact",
+  "tool": "rank_test",
+  "versions": {
+   "drvarma": "0.5.0",
+   "drvec": "0.2.0",
+   "fue": "0.1.23"
+  }
+ },
+ "seed": null,
+ "shipped": "a worked example's cache (tools/build_example_caches.py)",
+ "slots": 1,
+ "status": "done",
+ "tool": "rank_test",
+ "workers": 1
+}
